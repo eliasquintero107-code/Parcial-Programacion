@@ -112,7 +112,7 @@ public class SystemElectric {
             int num;
             do
             {
-                System.out.print("Cuantos de estos tiene en casa: ");
+                System.out.print("Cuantos de estos tiene en casa?: ");
                 num = Integer.parseInt(sc.nextLine());
                 
                 if (num <= 0)
@@ -169,18 +169,19 @@ public class SystemElectric {
                     }
                 }
             }
-            esperar(sc);
+            limpiarPantalla();
         }
         return horasSemana;
 
     }
     public static void calcularConsumoFinal(String[][] seleccionar, double[][] horasSemana) 
     {
+        limpiarPantalla();
         double costoKwh = 650.0;
         double consumoTotalSemana = 0;
 
         System.out.println("--- REPORTE FINAL DE CONSUMO ---");
-        System.out.printf("%-25s %-15s %-15s", "Aparato", "Consumo (kWh)", "Costo ($)");
+        System.out.printf("%-25s %-15s %-15s\n", "Aparato", "Consumo (kWh)", "Costo ($)");
         System.out.println("-------------------------------------------------------------");
 
         for (int i = 0; i < seleccionar.length; i++) 
@@ -202,11 +203,12 @@ public class SystemElectric {
         }
 
         System.out.println("-------------------------------------------------------------");
-        System.out.printf("CONSUMO TOTAL SEMANAL: %.2f kWh", consumoTotalSemana);
-        System.out.printf("COSTO TOTAL SEMANAL: $%.2f", (consumoTotalSemana * costoKwh));
+        System.out.printf("CONSUMO TOTAL SEMANAL: %.2f kWh\n", consumoTotalSemana);
+        System.out.printf("COSTO TOTAL SEMANAL: $%.2f\n", (consumoTotalSemana * costoKwh));
     }
     public static void diaMaximoConsumo(String [][] seleccionar, double[][] horasSemana) 
     {
+        limpiarPantalla();
         String[] dias = {"Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"};
         double maxConsumo = 0;
         int diaM = 0;
@@ -233,10 +235,11 @@ public class SystemElectric {
 
         System.out.println("DIA DE MAYOR CONSUMO");
         System.out.println("DIA: "+ dias[diaM]);
-        System.out.printf("CONSUMO: % -15s", maxConsumo);
+        System.out.printf("CONSUMO: %-10.2f Kwt \n",maxConsumo);
     }
     public static void consumoMensual(String[][] seleccionar, double[][] horasSemana)
     {
+        limpiarPantalla();
         double costoKwh = 860;
         double consumoSemanal = 0;
 
@@ -265,6 +268,7 @@ public class SystemElectric {
 
     public static void aparatoMayorConsumo(String[][] seleccionar, double[][] horasSemana)
     {
+        limpiarPantalla();
         double mayor = 0;
         String nombre = "";
 
@@ -296,9 +300,10 @@ public class SystemElectric {
 
     public static void generarRecomendaciones(String[][] seleccionar, double[][] horasSemana) 
     {
+        limpiarPantalla();
         System.out.println("=============================================");
         System.out.println("   CONSEJOS DE AHORRO PERSONALIZADOS");
-        System.out.println("=============================================");
+        System.out.println("=============================================\n");
 
         for (int i = 0; i < seleccionar.length; i++) {
            double watts = Double.parseDouble(seleccionar[i][1]);
@@ -309,18 +314,30 @@ public class SystemElectric {
             }
             double promedioDiario = sumaHoras / 7;
 
-            if (watts > 1000 && promedioDiario > 3)
+           if (watts > 1000) 
             {
                 System.out.println("-> ALERTA [" + seleccionar[i][0] + "]: Es un aparato de alto consumo.");
-                System.out.println("   Recomendación: Úsalo menos de 2 horas al día para reducir la factura.");
-            } 
-            else if (seleccionar[i][0].contains("Vampiro") || watts < 50) 
-            {
-                System.out.println("-> TIP [" + seleccionar[i][0] + "]: Consume energía incluso en espera.");
-                System.out.println("   Recomendación: Desconéctalo cuando no lo uses (Consumo residual).");
+                if (promedioDiario > 2)
+                {
+                 System.out.println("   Recomendación: Reduce su uso a menos de 2 horas diarias.");
+                } else 
+                {
+                   System.out.println("   Recomendación: Mantén su uso moderado.");
+                }
             }
+            else if (watts <= 100)
+            {
+                System.out.println("-> TIP [" + seleccionar[i][0] + "]: Aunque consume poco, el uso constante suma.");
+                System.out.println("   Recomendación: Apágalo o desconéctalo cuando no lo uses.");
+            }
+            else
+            {
+                System.out.println("-> TIP [" + seleccionar[i][0] + "]: Consumo moderado.");
+                System.out.println("   Recomendación: Úsalo de forma eficiente y evita dejarlo encendido innecesariamente.");
+            }
+
         }
-        System.out.println("=============================================");
+        System.out.println("=============================================\n");
     }
     public static void Menu(String[][] seleccionar, double[][] registrarhoras, Scanner sc) 
     {
