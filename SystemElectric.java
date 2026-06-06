@@ -65,19 +65,46 @@ public class SystemElectric {
 
         String [][] seleccionar = new String [cantidad][3];
 
-        for (int i = 0; i < cantidad;i++)
+        for (int i  = 0; i < cantidad; i++)
         {
-          System.out.print("Ingresa el numero del electrodomestico: ");
-          int opcion = Integer.parseInt(sc.nextLine())-1;
+            int opcion;
+            boolean repetido;
+             
+            do 
+            {
+                repetido = false;
+                System.out.print("Ingreasa el numero del Electrodomestico: ");
+                opcion = Integer.parseInt(sc.nextLine());
 
-
-          seleccionar[i][0] = electrodomestico[opcion];
-          seleccionar[i][1] = String.valueOf(watts[opcion]);
-
-          System.out.print( electrodomestico [opcion] + " Cuantos de este,tiene en casa?: ");
-          int num = Integer.parseInt(sc.nextLine());
-          seleccionar [i][2]= String.valueOf(num);
-          
+                if (opcion < 1 || opcion >electrodomestico.length)
+                {
+                    System.out.println("Opcion ivalida.");
+                    continue;
+                }
+                for (int j = 0; j < i; j++)
+                {
+                    if (seleccionar[j][0].equals(electrodomestico[opcion-1]))
+                    {
+                        repetido = true;
+                        System.out.println("Ese electrodomestico ya fue registrado.");
+                        break;
+                    }
+                }
+            } while (opcion < 1 || opcion > electrodomestico.length || repetido);
+            opcion --;
+            seleccionar[i][0] = electrodomestico [opcion];
+            seleccionar[i][1] = String.valueOf(watts[opcion]);
+            int num;
+            do
+            {
+                System.out.print("Cuantos de estos tiene en casa: ");
+                num = Integer.parseInt(sc.nextLine());
+                
+                if (num <= 0)
+                {
+                    System.out.println("Debe ingresar al menos 1.");
+                }
+            } while (num <=0);
         }
         limpiarPantalla();
         return seleccionar;
