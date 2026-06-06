@@ -4,8 +4,7 @@ import java.util.Scanner;
 public class SystemElectric {
     public static void main(String[] args) {
         Scanner sc = new Scanner (System.in);
-       
-        
+        bienvenida(sc); 
         String[] electrodomestico = new String[18];
         double[] watts = new double[18];
         Mostrarelectr(electrodomestico, watts);
@@ -13,11 +12,25 @@ public class SystemElectric {
         mostrarselec(seleccionar);
         double [][] registrarhoras = registrarhoras(seleccionar, sc);
         Menu(seleccionar, registrarhoras, sc);
-        diaMaximoConsumo(seleccionar, registrarhoras);
         
 
         
     }
+    public static void bienvenida(Scanner sc)
+    {
+        System.out.println("======================================================");
+        System.out.println("      SISTEMA DE CONTROL DE CONSUMO ELÉCTRICO");
+        System.out.println("======================================================");
+
+        System.out.print("Ingrese su nombre: ");
+        String nombre = sc.nextLine();
+
+        System.out.println("Bienvenido(a), " + nombre + ".");
+        System.out.println("Este sistema le ayudará a analizar el consumo");
+        System.out.println("de energía de los electrodomésticos de su hogar.");
+        System.out.println("======================================================");
+    }
+
     public static void Mostrarelectr (String [] electrodomestico,double[]watts)
     {
         electrodomestico[0] = "1. Refrigerador"; watts[0] = 400;
