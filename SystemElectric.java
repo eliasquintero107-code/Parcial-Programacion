@@ -120,6 +120,7 @@ public class SystemElectric {
                     System.out.println("Debe ingresar al menos 1.");
                 }
             } while (num <=0);
+            seleccionar[i][2] = String.valueOf(num);
         }
         limpiarPantalla();
         return seleccionar;
