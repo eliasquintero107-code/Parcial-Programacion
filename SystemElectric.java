@@ -261,7 +261,7 @@ public class SystemElectric {
 
             double horas = 0;
 
-            for(int j=0; j<7; j++)
+            for(int j = 0; j < 7; j++)
             {
                 horas += horasSemana[i][j];
             }
