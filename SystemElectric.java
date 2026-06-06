@@ -52,8 +52,16 @@ public class SystemElectric {
     }
     public static String [][] seleccionar (String [] electrodomestico,double [] watts, Scanner sc)
     {
-        System.out.print("cuantos electrodomesticos desea registrar: ");
-        int cantidad = Integer.parseInt(sc.nextLine());
+        int cantidad;
+        do {
+            System.out.print("¿Cuantos Electrodomesticos desea registrar? (1-18): ");
+            cantidad = Integer.parseInt(sc.nextLine());
+
+            if (cantidad < 1 || cantidad > 18)
+            {
+                System.out.println("Cantidad inválida.");
+            }
+        } while (cantidad < 1 || cantidad > 18);
 
         String [][] seleccionar = new String [cantidad][3];
 
