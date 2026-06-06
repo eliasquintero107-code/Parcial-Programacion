@@ -221,6 +221,65 @@ public class SystemElectric {
         System.out.println("DIA: "+ dias[diaM]);
         System.out.printf("CONSUMO: % -15s", maxConsumo);
     }
+    public static void consumoMensual(String[][] seleccionar, double[][] horasSemana)
+    {
+        double costoKwh = 860;
+        double consumoSemanal = 0;
+
+        for(int i=0; i<seleccionar.length; i++)
+        {
+            double watts = Double.parseDouble(seleccionar[i][1]);
+            int cantidad = Integer.parseInt(seleccionar[i][2]);
+
+            double horas = 0;
+
+            for(int j=0; j<7; j++)
+            {
+                horas += horasSemana[i][j];
+            }
+
+            consumoSemanal += (watts * horas * cantidad)/1000;
+        }
+
+        double consumoMensual = consumoSemanal * 4;
+        double costoMensual = consumoMensual * costoKwh;
+
+        System.out.println("CONSUMO MENSUAL ESTIMADO");
+        System.out.printf("Consumo: %.2f kWh\n", consumoMensual);
+        System.out.printf("Costo: $%.2f\n", costoMensual);
+    } 
+
+    public static void aparatoMayorConsumo(String[][] seleccionar, double[][] horasSemana)
+    {
+        double mayor = 0;
+        String nombre = "";
+
+        for(int i=0; i<seleccionar.length; i++)
+        {
+            double watts = Double.parseDouble(seleccionar[i][1]);
+            int cantidad = Integer.parseInt(seleccionar[i][2]);
+
+            double horas = 0;
+
+            for(int j=0; j<7; j++)
+            {
+                horas += horasSemana[i][j];
+            }
+
+            double consumo = (watts * horas * cantidad)/1000;
+
+            if(consumo > mayor)
+            {
+                mayor = consumo;
+                nombre = seleccionar[i][0];
+            }
+        }
+
+        System.out.println("\nELECTRODOMÉSTICO DE MAYOR CONSUMO");
+        System.out.println(nombre);
+        System.out.printf("Consumo semanal: %.2f kWh\n", mayor);
+    }
+
     public static void generarRecomendaciones(String[][] seleccionar, double[][] horasSemana) 
     {
         System.out.println("=============================================");
