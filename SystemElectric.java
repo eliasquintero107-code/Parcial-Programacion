@@ -1,0 +1,252 @@
+import java.util.Scanner;
+
+public class SystemElectric {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner (System.in);
+       
+        
+        String[] electrodomestico = new String[18];
+        double[] watts = new double[18];
+        Mostrarelectr(electrodomestico, watts);
+        String [][] seleccionar = seleccionar(electrodomestico, watts, sc);
+        mostrarselec(seleccionar);
+        double [][] registrarhoras = registrarhoras(seleccionar, sc);
+        Menu(seleccionar, registrarhoras, sc);
+        
+
+        
+    }
+    public static void Mostrarelectr (String [] electrodomestico,double[]watts)
+    {
+        electrodomestico[0] = "1. Refrigerador"; watts[0] = 400;
+        electrodomestico[1] = "2. Estufa eléctrica"; watts[1] = 1500;
+        electrodomestico[2] = "3. Microondas"; watts[2] = 1200;
+        electrodomestico[3] = "4. Licuadora"; watts[3] = 500;
+        electrodomestico[4] = "5. Cafetera"; watts[4] = 1000;
+        electrodomestico[5] = "6. Horno eléctrico"; watts[5] = 3000;
+        electrodomestico[6] = "7. Batidora"; watts[6] = 300;
+        electrodomestico[7] = "8. Lavadora"; watts[7] = 1000;
+        electrodomestico[8] = "9. Secadora de ropa"; watts[8] = 3500;
+        electrodomestico[9] = "10. Aspiradora"; watts[9] = 1200;
+        electrodomestico[10] = "11. Plancha"; watts[10] = 2000;
+        electrodomestico[11] = "12. Televisor LED 42”"; watts[11] = 100;
+        electrodomestico[12] = "13. Equipo de sonido"; watts[12] = 200;
+        electrodomestico[13] = "14. Ventilador"; watts[13] = 70;
+        electrodomestico[14] = "15. Aire acondicionado"; watts[14] = 2500;
+        electrodomestico[15] = "16. secador de cabello"; watts[15] = 1800;
+        electrodomestico[16] = "17. computador de escritorio"; watts[16] = 300;
+        electrodomestico[17] = "18. Router WiFi"; watts[17] = 10;
+
+        String[][] matriz = new String[electrodomestico.length][2];
+
+        for (int i = 0; i < electrodomestico.length; i++) {
+            matriz[i][0] = electrodomestico[i];        
+            matriz[i][1] = String.valueOf(watts[i]);   
+        }
+
+        System.out.printf("%-30s %-10s\n", "(Electrodoméstico)", "(Consumo(W))");
+        System.out.println("----------------------------------------------");
+        for (int i = 0; i < matriz.length; i++) {
+            System.out.printf("%-30s %-10s\n", matriz[i][0], matriz[i][1]);
+        }
+    }
+    public static String [][] seleccionar (String [] electrodomestico,double [] watts, Scanner sc)
+    {
+        System.out.print("cuantos electrodomesticos desea registrar: ");
+        int cantidad = Integer.parseInt(sc.nextLine());
+
+        String [][] seleccionar = new String [cantidad][3];
+
+        for (int i = 0; i < cantidad;i++)
+        {
+          System.out.print("Ingresa el numero del electrodomestico: ");
+          int opcion = Integer.parseInt(sc.nextLine())-1;
+
+
+          seleccionar[i][0] = electrodomestico[opcion];
+          seleccionar[i][1] = String.valueOf(watts[opcion]);
+
+          System.out.print( electrodomestico [opcion] + " Cuantos de este,tiene en casa?: ");
+          int num = Integer.parseInt(sc.nextLine());
+          seleccionar [i][2]= String.valueOf(num);
+          
+        }
+        limpiarPantalla();
+        return seleccionar;
+        
+    }
+    public static void mostrarselec(String [][] seleccionar)
+    {
+        System.out.println("Electrodomesticos seleccionados:");
+        System.out.printf("%-25s %-10s %-10s\n", "Electrodomestico", "Watts", "Cantidad");
+        System.out.println("------------------------------------------------");
+        for (int i = 0; i < seleccionar.length; i++) 
+        {
+            System.out.printf("%-25s %-10s %-10s\n", 
+            seleccionar[i][0], seleccionar[i][1], seleccionar[i][2]);
+        }
+        
+    }
+    public static double[][] registrarhoras(String[][] seleccionar, Scanner sc) 
+    {
+        int Aparatos = seleccionar.length;
+
+        double[][] horasSemana = new double[Aparatos][7];
+        String[] dias = {"Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"};
+
+        System.out.println("--- REGISTRO DE HORAS DE USO POR SEMANA ---");
+    
+        for (int i = 0; i < Aparatos; i++) 
+        {
+            System.out.println("Para el electrodoméstico: " + seleccionar[i][0]);
+            for (int j = 0; j < 7; j++) 
+            {
+               boolean entradaValida = false;
+                while (!entradaValida)
+                {
+                    System.out.print("  Horas de uso el " + dias[j] + ": ");
+                    double horas = Double.parseDouble(sc.nextLine());
+              
+                    if (horas >= 0 && horas <= 24) 
+                    {
+                        horasSemana[i][j] = horas;
+                        entradaValida = true;
+                    } 
+                    else
+                    {
+                        System.out.println("  ¡Error! Las horas deben estar entre 0 y 24.");
+                    }
+                }
+            }
+            esperar(sc);
+        }
+        return horasSemana;
+
+    }
+    public static void calcularConsumoFinal(String[][] seleccionar, double[][] horasSemana) 
+    {
+        double costoKwh = 650.0;
+        double consumoTotalSemana = 0;
+
+        System.out.println("--- REPORTE FINAL DE CONSUMO ---");
+        System.out.printf("%-25s %-15s %-15s", "Aparato", "Consumo (kWh)", "Costo ($)");
+        System.out.println("-------------------------------------------------------------");
+
+        for (int i = 0; i < seleccionar.length; i++) 
+        {
+            double watts = Double.parseDouble(seleccionar[i][1]);
+            int cantidad = Integer.parseInt(seleccionar[i][2]);
+            double sumaHoras = 0;
+
+            for (int j = 0; j < 7; j++) 
+            {
+                sumaHoras += horasSemana[i][j];
+            }
+
+            double kwhAparato = (watts * sumaHoras * cantidad) / 1000;
+            double costoAparato = kwhAparato * costoKwh;
+            consumoTotalSemana += kwhAparato;
+
+            System.out.printf("%-25s %-15.2f %-15.2f\n", seleccionar[i][0], kwhAparato, costoAparato);
+        }
+
+        System.out.println("-------------------------------------------------------------");
+        System.out.printf("CONSUMO TOTAL SEMANAL: %.2f kWh", consumoTotalSemana);
+        System.out.printf("COSTO TOTAL SEMANAL: $%.2f", (consumoTotalSemana * costoKwh));
+    }
+    public static void diaMaximoConsumo(double[][] horasSemana) 
+    {
+        String[] dias = {"Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"};
+        double maxConsumo = 0;
+        int indiceDiaMax = 0;
+
+        for (int i = 0; i < 7; i++) 
+        {
+            double consumoDia = 0;
+            for (int j = 0; j < horasSemana.length; j++)
+            {
+               consumoDia += horasSemana[i][j];
+            }
+        
+            if (consumoDia > maxConsumo) 
+            {
+                maxConsumo = consumoDia;
+                indiceDiaMax = i;
+            }
+        }
+        System.out.println("ANÁLISIS: El día de mayor actividad fue el " + dias[indiceDiaMax] + " con " + maxConsumo + " horas de uso totales.");
+    }
+    public static void generarRecomendaciones(String[][] seleccionar, double[][] horasSemana) 
+    {
+        System.out.println("=============================================");
+        System.out.println("   CONSEJOS DE AHORRO PERSONALIZADOS");
+        System.out.println("=============================================");
+
+        for (int i = 0; i < seleccionar.length; i++) {
+           double watts = Double.parseDouble(seleccionar[i][1]);
+           double sumaHoras = 0;
+           for (int j = 0; j < 7; j++)
+            {
+               sumaHoras += horasSemana[i][j];
+            }
+            double promedioDiario = sumaHoras / 7;
+
+            if (watts > 1000 && promedioDiario > 3)
+            {
+                System.out.println("-> ALERTA [" + seleccionar[i][0] + "]: Es un aparato de alto consumo.");
+                System.out.println("   Recomendación: Úsalo menos de 2 horas al día para reducir la factura.");
+            } 
+            else if (seleccionar[i][0].contains("Vampiro") || watts < 50) 
+            {
+                System.out.println("-> TIP [" + seleccionar[i][0] + "]: Consume energía incluso en espera.");
+                System.out.println("   Recomendación: Desconéctalo cuando no lo uses (Consumo residual).");
+            }
+        }
+        System.out.println("=============================================");
+    }
+    public static void Menu(String[][] seleccionar, double[][] registrarhoras, Scanner sc) 
+    {
+        int opcionMenu;
+        do 
+        {
+            System.out.println("========================================");
+            System.out.println("   MENÚ DE ANÁLISIS DE CONSUMO");
+            System.out.println("========================================");
+            System.out.println("1. Ver Consumo Final y Costo ($)");
+            System.out.println("2. Ver Día de Consumo Máximo");
+            System.out.println("3. Ver Recomendaciones de Ahorro");
+            System.out.println("4. Salir del programa");
+            System.out.print("Seleccione una opción: ");
+        
+            opcionMenu = Integer.parseInt(sc.nextLine());
+
+            switch (opcionMenu) {
+            case 1:
+                calcularConsumoFinal(seleccionar, registrarhoras);
+                break;
+            case 2:
+                diaMaximoConsumo(registrarhoras);
+                break;
+            case 3:
+                generarRecomendaciones(seleccionar, registrarhoras);
+                break;
+            case 4:
+                System.out.println("Saliendo... ¡Gracias por usar el sistema!");
+                break;
+            default:
+                System.out.println("Opción no válida. Intente de nuevo.");
+            }
+        } while (opcionMenu != 4);
+    }
+    public static void limpiarPantalla()
+    {
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
+    }
+    
+    public static void esperar(Scanner sc)
+    {
+        System.out.println("presione enter para continuar...");
+        sc.nextLine();
+    }
+}
