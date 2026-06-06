@@ -1,3 +1,4 @@
+import java.net.Socket;
 import java.util.Scanner;
 
 public class SystemElectric {
@@ -12,6 +13,7 @@ public class SystemElectric {
         mostrarselec(seleccionar);
         double [][] registrarhoras = registrarhoras(seleccionar, sc);
         Menu(seleccionar, registrarhoras, sc);
+        diaMaximoConsumo(seleccionar, registrarhoras);
         
 
         
@@ -189,27 +191,35 @@ public class SystemElectric {
         System.out.printf("CONSUMO TOTAL SEMANAL: %.2f kWh", consumoTotalSemana);
         System.out.printf("COSTO TOTAL SEMANAL: $%.2f", (consumoTotalSemana * costoKwh));
     }
-    public static void diaMaximoConsumo(double[][] horasSemana) 
+    public static void diaMaximoConsumo(String [][] seleccionar, double[][] horasSemana) 
     {
         String[] dias = {"Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"};
         double maxConsumo = 0;
-        int indiceDiaMax = 0;
+        int diaM = 0;
 
         for (int i = 0; i < 7; i++) 
         {
             double consumoDia = 0;
-            for (int j = 0; j < horasSemana.length; j++)
+           
+            for (int j= 0; j < seleccionar.length; j++)
             {
-               consumoDia += horasSemana[i][j];
+                double watts = Double.parseDouble(seleccionar [j][1]);
+                int cantidad = Integer.parseInt(seleccionar[j][2]);
+
+                consumoDia += (watts * horasSemana [j][i] * cantidad)/ 1000;
+
             }
-        
-            if (consumoDia > maxConsumo) 
+
+            if (consumoDia > maxConsumo)
             {
-                maxConsumo = consumoDia;
-                indiceDiaMax = i;
+                maxConsumo =consumoDia;
+                diaM = i;
             }
         }
-        System.out.println("ANÁLISIS: El día de mayor actividad fue el " + dias[indiceDiaMax] + " con " + maxConsumo + " horas de uso totales.");
+
+        System.out.println("DIA DE MAYOR CONSUMO");
+        System.out.println("DIA: "+ dias[diaM]);
+        System.out.printf("CONSUMO: % -15s", maxConsumo);
     }
     public static void generarRecomendaciones(String[][] seleccionar, double[][] horasSemana) 
     {
@@ -260,7 +270,7 @@ public class SystemElectric {
                 calcularConsumoFinal(seleccionar, registrarhoras);
                 break;
             case 2:
-                diaMaximoConsumo(registrarhoras);
+                diaMaximoConsumo(seleccionar, registrarhoras);
                 break;
             case 3:
                 generarRecomendaciones(seleccionar, registrarhoras);
