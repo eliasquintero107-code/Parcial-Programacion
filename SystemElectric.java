@@ -318,8 +318,10 @@ public class SystemElectric {
             System.out.println("========================================");
             System.out.println("1. Ver Consumo Final y Costo ($)");
             System.out.println("2. Ver Día de Consumo Máximo");
-            System.out.println("3. Ver Recomendaciones de Ahorro");
-            System.out.println("4. Salir del programa");
+            System.out.println("3. ver consumo Mensual");
+            System.out.println("4. ver Electrodomestico que mas consume");
+            System.out.println("5. Ver Recomendaciones de Ahorro");
+            System.out.println("6. Salir del programa");
             System.out.print("Seleccione una opción: ");
         
             opcionMenu = Integer.parseInt(sc.nextLine());
@@ -332,15 +334,21 @@ public class SystemElectric {
                 diaMaximoConsumo(seleccionar, registrarhoras);
                 break;
             case 3:
-                generarRecomendaciones(seleccionar, registrarhoras);
+               consumoMensual(seleccionar, registrarhoras);
                 break;
             case 4:
-                System.out.println("Saliendo... ¡Gracias por usar el sistema!");
+                aparatoMayorConsumo(seleccionar, registrarhoras);
+                break;
+            case 5:
+                generarRecomendaciones(seleccionar, registrarhoras);
+                break;
+            case 6:
+                System.out.println("Saliendo del Sistema...");
                 break;
             default:
                 System.out.println("Opción no válida. Intente de nuevo.");
             }
-        } while (opcionMenu != 4);
+        } while (opcionMenu != 6);
     }
     public static void limpiarPantalla()
     {
